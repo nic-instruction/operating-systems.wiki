@@ -1,3 +1,8 @@
+Create an instance:
+* e2 medium 
+* Boot Disk Ubuntu 20.04 LTS
+* Put at least 40 GB of ram on it
+* assign a static IP to it in networking
 
 ```
 sudo su 
