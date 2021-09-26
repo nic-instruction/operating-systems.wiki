@@ -11,8 +11,8 @@ sudo apt install xrdp -y
 systemctl xrdp status
 usermod -a -G ssl-cert xrdp 
 
-echo 'Unset DBUS_SESSION_ADDRESS
-Unset XDG_RUNTIME_DIR' >> /etc/xrdp/startwm.sh 
+sed -i '32 i Unset DBUS_SESSION_ADDRESS' /etc/xrdp/startwm.sh 
+sed -i '33 i Unset XDG_RUNTIME_DIR' /etc/xrdp/startwm.sh 
 
 
 
