@@ -2,7 +2,7 @@ Create and Instance:
 
    * e2 medium
    * Boot Disk Windows Server Virtualized/containerized 2019
-   * Put at least 40 GB of ram on it
+   * Put at least 60 GB of ram on it
    * Assign a static IP to it in networking
    * Try to get in a region that is close to you geographically
 
