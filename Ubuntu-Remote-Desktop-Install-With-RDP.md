@@ -2,7 +2,7 @@
 
 * e2 medium 
 * Boot Disk Ubuntu 20.04 LTS
-* Put at least 40 GB of ram on it
+* Put at least 40 GB of disk on it
 * assign a static IP to it in networking
 * Try to get in a region that is close to you geographically
 
