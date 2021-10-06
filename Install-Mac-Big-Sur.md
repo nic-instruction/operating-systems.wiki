@@ -12,6 +12,15 @@ Click on the machine and it will download an RDP file.  Double click on the RDP 
 
 Note that you will be asked to log in twice, once at the gateway server, and once when you arrive on the network.
 
-Once you are on the network and logged into the Windows machine in the computer lab, you will be able to follow the instructions below to complete your install. 
+Once you are on the network and logged into the Windows machine in the computer lab, you will be able to follow the instructions below to complete your installation. 
+
+## Make your "Hackintosh" (MacOS that is not run on Mac hardware)
+Got to start > run and type in the following in the address bar:
 
 `\\srv12\Share\Instructors\Nicole Bade`
+
+Copy the Big Sur image to your desktop (this will take a few minutes, we will need to coordinate so that everyone is not doing it at once).
+
+
+
+Based on: https://www.makeuseof.com/tag/macos-windows-10-virtual-machine/
