@@ -8,7 +8,7 @@ Click on the machine and it will download an RDP file.  Double click on the RDP 
 
 `itpd\dgently`
 
-**_I will provide passwords in class. _**
+_**I will provide passwords in class.**_
 
 Note that you will be asked to log in twice, once at the gateway server, and once when you arrive on the network.
 
