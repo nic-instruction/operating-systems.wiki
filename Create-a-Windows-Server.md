@@ -2,7 +2,7 @@
 
    * e2 medium
    * Boot Disk Windows 2019 Server Datacenter Server with Desktop Experience
-   * Put at least 60 GB of ram on it
+   * Put at least 60 GB of disk on it
    * Assign a static IP to it in networking
    * Try to get in a region that is close to you geographically
 
