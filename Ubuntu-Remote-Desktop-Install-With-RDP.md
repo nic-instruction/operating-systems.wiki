@@ -28,7 +28,7 @@ Your server will reboot, and your ssh session will disconnect.  Wait for the ser
 ```
 sudo su
 apt install xrdp -y 
-systemctl xrdp status
+systemctl status xrdp
 usermod -a -G ssl-cert xrdp 
 
 sed -i '32 i Unset DBUS_SESSION_ADDRESS' /etc/xrdp/startwm.sh 
