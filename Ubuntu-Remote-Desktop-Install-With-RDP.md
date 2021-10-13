@@ -17,7 +17,7 @@ Once the machine is spun up with a static IP we'll ssh into it, enable remote ac
 sudo su 
 apt update && apt upgrade 
 apt install tasksel -y 
-apt-get install apt-utils as well
+apt-get install apt-utils
 apt-get install ubuntu-desktop
 systemctl set-default graphical.target 
 reboot
