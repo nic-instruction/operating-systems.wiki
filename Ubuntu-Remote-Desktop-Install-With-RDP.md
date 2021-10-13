@@ -38,3 +38,10 @@ systemctl restart xrdp
 
 adduser testuser
 ```
+
+
+## Improving XRDP Speed
+
+To configure your connection to Ubuntu, open Microsoft Remote Desktop and select 'add a connection' put the static IP of the ubuntu server into the field labeled 'PC Name' and under 'Friendly Name' put something descriptive like 'Linux for IT 142'. Got to 'Display' (next to general) and pick a much smaller resolution, such as 1024 X 600, then under 'color quality' select Medium (16 bit).  This will speed your remote desktop experience up considerably, and well within tolerable levels.  For people using KDE you can additionally configure Compositor.  More info here: https://superuser.com/questions/1539900/slow-ubuntu-remote-desktop-using-xrdp
+
+
