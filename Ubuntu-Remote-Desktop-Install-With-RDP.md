@@ -21,7 +21,13 @@ apt-get install apt-utils
 apt-get install ubuntu-desktop
 systemctl set-default graphical.target 
 reboot
-sudo apt install xrdp -y 
+```
+
+Your server will reboot, and your ssh session will disconnect.  Wait for the server to come back up and then press reconnect.
+
+```
+sudo su
+apt install xrdp -y 
 systemctl xrdp status
 usermod -a -G ssl-cert xrdp 
 
