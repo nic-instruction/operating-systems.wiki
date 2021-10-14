@@ -2,13 +2,13 @@ _Note: Make sure you have downloaded a Microsoft Remote Desktop Client from the 
 
 ## Connect to 3179
 
-Go to https://remoteaccess.labstats.com/seattle-central-college-it-programs-department#computer-group_1007 in a web browser and select one of the machines.  You will need to make note of the machine's number, as you will need to log back into this same machine in order to access your mac installation.  If you log into another machine, it will not be there.
+Go to https://remoteaccess.labstats.com/seattle-central-college-it-programs-department#computer-group_1007 in a web browser and select one of the machines.  You will need to make note of the machine's number, and we need to coordinate this as a class, as you will need to log back into this same machine in order to access your mac installation.  If you log into another machine, it will not be there.
 
-Click on the machine and it will download an RDP file.  Double click on the RDP file to begin your connection.  Your login is the first letter of your first name followed by your full last name.  For example if my name were Dirk Gently, my login would be dgently.  The domain is itpd, so in the login field I would put:
+Click on the machine and it will download an RDP file.  Double click on the RDP file to begin your connection. I will give you logins and passwords in class, and you must use the login and domain to log in. For example if my name were Dirk Gently, and my login was dgently: the domain is itpd, so in the login field I would put:
 
 `itpd\dgently`
 
-_**I will provide passwords in class.**_
+_**I will provide credentials in class.**_
 
 Note that you will be asked to log in twice, once at the gateway server, and once when you arrive on the network.
 
