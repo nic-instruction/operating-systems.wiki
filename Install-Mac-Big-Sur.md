@@ -22,5 +22,12 @@ Got to start > run and type in the following in the address bar:
 Copy the Big Sur image to your desktop (this will take a few minutes, we will need to coordinate so that everyone is not doing it at once).
 
 
-
 Based on: https://www.makeuseof.com/tag/macos-windows-10-virtual-machine/
+
+## Configure Your VM in VMware Player 16
+
+   * Go to Start > VMware Player 16
+   * Select 'create new virtual machine'
+   * Choose 'I will install the operating system later'
+   * Then select Apple Mac OS X, and change the Version to macOS 10.16
+
