@@ -10,7 +10,7 @@ Click on the machine and it will download an RDP file.  Double click on the RDP 
 
 _**I will provide credentials in class.**_
 
-Note that you will be asked to log in twice, once at the gateway server, and once when you arrive on the network.
+Note that you will be asked to log in twice, once at the gateway server, and once when you arrive on the network.  On your first login the computer will need to create a users folder for you, before you are completely logged in, expect a delay between the time the screen pops up and the time you are fully logged in.  Subsequent logins should be much faster as long as they are on the same machine.
 
 Once you are on the network and logged into the Windows machine in the computer lab, you will be able to follow the instructions below to complete your installation. 
 
