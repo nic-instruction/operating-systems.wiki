@@ -35,3 +35,25 @@ Based on: https://www.makeuseof.com/tag/macos-windows-10-virtual-machine/
    * On the next screen, you must do two things: **set the disk size to 60 GB** and select **Store Disk To Single File**.
    * Complete the virtual disk creation wizard, but do not start the virtual machine just yet.
 
+## Edit Your Big Sur Configuration File
+   * Open notepad, then go to File > Open.  At the bottom, it will default to only show you .txt files, change the toggle bar to show you all file types, and navigate to your Documents folder.  Inside will be a Virtual Machines folder, click into it and select the Big Sur [Your Name] configuration file (if you mouse over each of the files it will tell you what they are).  There are a couple of files all with the same name, but only one will show up as a configuration file.  Click open.
+   * Make very sure you don't accidentally type anything in here except for scrolling to the very bottom, and copying and pasting the following lines after the last line.  DO NOT TYPE THESE OUT.  COPY AND PASTE ONLY.  (ALL AT ONCE)
+
+```
+smbios.reflectHost = "TRUE"
+hw.model = "MacBookPro14,3"
+board-id = "Mac-551B86E5744E2388"
+smc.version = "0"
+```
+
+   * Then save and close the file.
+
+## Configure The Virtual Hardware
+
+   * From the main VMware screen, select your macOS Big Sur virtual machine, then select Settings.
+   * Bump the virtual machine memory up to at least 8GB.
+   * Under Processors, edit the number of available cores to 2.
+   * Now, select New CD/DVD (SATA) > Use ISO image file. Browse to the macOS Big Sur ISO file you downloaded to your desktop and select it.
+   * Save/apply your changes
+
+
