@@ -29,5 +29,9 @@ Based on: https://www.makeuseof.com/tag/macos-windows-10-virtual-machine/
    * Go to Start > VMware Player 16
    * Select 'create new virtual machine'
    * Choose 'I will install the operating system later'
-   * Then select Apple Mac OS X, and change the Version to macOS 10.16
+   * Then select Apple Mac OS X, and change the Version to macOS 10.15 (Note, we are installing Big Sur which is 10.16, but this setting will be fine and there isn't a drop-down option for that)
+   * Name your virtual machine Big Sur [Your Name], for example, if my name was Dirk Gently, my machine name would be **Big Sur Dirk Gently**.
+   * Make note of the file path where the machine will be stored, we will need to locate it in a moment.
+   * On the next screen, you must do two things: **set the disk size to 60 GB** and select **Store Disk To Single File**.
+   * Complete the virtual disk creation wizard, but do not start the virtual machine just yet.
 
