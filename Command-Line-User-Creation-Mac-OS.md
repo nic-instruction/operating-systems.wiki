@@ -16,12 +16,17 @@ sudo dscl localhost -append /Local/Default/Groups/newgroup GroupMembership testu
 ```
 # Create User 'newuser'
 First, find a unique UID for the user:
+```
 maxid=$(dscl . -list /Users UniqueID | awk 'BEGIN { max = 500; } { if ($2 > max) max = $2; } END { print max + 1; }')
 newid=$((maxid+1))
 or you can just look for free ones:
  sudo dscl . list /Users uid
  sudo dscl . list groups gid | grep staff
+```
 
+# Create the user
+
+```
 sudo dscl . -create /Users/newuser
 sudo dscl . -create /Users/newuser UserShell /bin/bash
 sudo dscl . -create /Users/newuser RealName “New User
@@ -31,10 +36,11 @@ sudo dscl . -create /Users/newuser NFSHomeDirectory /Local/Users/newuser
 sudo dscl . -passwd /Users/newuser P@ss2wd55
 add user to admin group: 
 dscl . -append /Groups/admin GroupMembership newuser
+```
 
+# Create home dir and give permissions (because createhomedir doesn't work:
 
-Create home dir and give permissions (because createhomedir doesn't work:
-
+```
 cp -R /System/Library/User\ Template/English.lproj /Users/newuser
 chown -R newuser:staff /Users/newuser
 if [[ "$(sw_vers -productVersion)" != 10.[0-5].* ]]; then
