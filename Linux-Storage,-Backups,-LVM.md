@@ -117,6 +117,32 @@ mkfs.ext4 /dev/backup/backup
 mkfs.ext4 /dev/data/data
 ```
 
+Get the uniqu address for each volume:
+```
+blkid /dev/data/data
+blkid /dev/backup/backup
+```
+
+
+create mount points:
+
+```
+mkdir /data
+mkdir /backup
+```
+
+edit this command to put your unique ids (will go after `UUID=` and replace `5e535f09-f786-4409-a2f0-578b3ec84b53` and `1b4e7a86-5645-4dad-a9cc-7fd61c0ca8b2`) in before executing:
+
+```
+echo "UUID=5e535f09-f786-4409-a2f0-578b3ec84b53  /data    ext4  defaults 0 0
+UUID=1b4e7a86-5645-4dad-a9cc-7fd61c0ca8b2 /backup  ext4  defaults  0 0" >> /etc/fstab
+```
+
+`cat /etc/fstab` to make sure everything looks okay (sometimes things get munged together if there are tabs instead of spaces)
+
+Assuming everything looks good, execute a `mount -a`, this command should complete without error, and when you run mount, you will see your filesystems mounted on the mountpoints.
+
+
 additional info: https://www.tecmint.com/manage-and-create-lvm-parition-using-vgcreate-lvcreate-and-lvextend/
 
 To create snapshots: https://www.thomas-krenn.com/en/wiki/LVM_Snapshots_Information
