@@ -71,3 +71,65 @@ root@linux2:/home/nicolebade# lvs
   data   data   -wi-a-----   40.00g  
 ```
 
+Use lvdisplay for detailed info:
+
+```
+root@linux2:/home/nicolebade# lvdisplay
+  --- Logical volume ---
+  LV Path                /dev/backup/backup
+  LV Name                backup
+  VG Name                backup
+  LV UUID                YZmP6k-YVT7-dN8N-uRQc-Nwfz-1ke1-qL3v9y
+  LV Write Access        read/write
+  LV Creation host, time linux2, 2021-12-01 00:15:37 +0000
+  LV Status              available
+  # open                 0
+  LV Size                <200.00 GiB
+  Current LE             51199
+  Segments               1
+  Allocation             inherit
+  Read ahead sectors     auto
+  - currently set to     256
+  Block device           253:1
+   
+  --- Logical volume ---
+  LV Path                /dev/data/data
+  LV Name                data
+  VG Name                data
+  LV UUID                NbIkDa-TSlO-T2XP-vfau-FzKn-X7kd-hb0FBq
+  LV Write Access        read/write
+  LV Creation host, time linux2, 2021-12-01 00:13:35 +0000
+  LV Status              available
+  # open                 0
+  LV Size                40.00 GiB
+  Current LE             10240
+  Segments               1
+  Allocation             inherit
+  Read ahead sectors     auto
+  - currently set to     256
+  Block device           253:0
+```
+
+Next we have to put a file system on top of it using `mkfs.ext4` so, for example:
+
+```
+mkfs.ext4 /dev/backup/backup
+mkfs.ext4 /dev/data/data
+```
+
+additional info: https://www.tecmint.com/manage-and-create-lvm-parition-using-vgcreate-lvcreate-and-lvextend/
+
+To create snapshots: https://www.thomas-krenn.com/en/wiki/LVM_Snapshots_Information
+
+rdiff-backup is used across industry where LVM snapshots are not possible: http://rdiff-backup.nongnu.org/examples.html
+
+To install rdiff-backup: https://www.tecmint.com/rdiff-backup-remote-incremental-backup-for-linux/
+
+Note: you'll want to exclude the following:
+
+```
+--exclude={"/dev/*","/proc/*","/sys/*","/tmp/*","/run/*","/mnt/*","/media/*","/lost+found"}
+```
+
+The dump and rsync commands can also be used.  Dump is considered legacy, so rsync is preferred.
+
