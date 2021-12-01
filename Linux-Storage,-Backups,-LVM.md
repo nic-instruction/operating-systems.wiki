@@ -24,3 +24,50 @@ sdc       8:32   0   200G  0 disk
 ```
 
 In this example, sda is my boot disk and has 3 partitions, sdb is my storage disk and sdc is my backup disk.
+
+## Create a physical volume
+
+Use pvcreate to create physical volumes on each, note that your disks may not have shown up as sdb and sdc, so you will need to tweak this code accordingly.  Example:
+
+```
+root@linux2:/home/nicolebade# pvcreate /dev/sdb
+  Physical volume "/dev/sdb" successfully created.
+root@linux2:/home/nicolebade# pvcreate /dev/sdc
+  Physical volume "/dev/sdc" successfully created.
+```
+
+Then create a volume group on each (note, this is often also done accrosss multiple disks, so that if one fails, the information in the volume is preserved)
+
+```
+root@linux2:/home/nicolebade# vgcreate data /dev/sdb
+  Volume group "data" successfully created
+root@linux2:/home/nicolebade# vgcreate backup /dev/sdc
+  Volume group "backup" successfully created
+```
+
+to view the volume you have created use vgs.  Example:
+
+```
+vgs
+  VG     #PV #LV #SN Attr   VSize    VFree   
+  backup   1   0   0 wz--n- <200.00g <200.00g
+  data     1   0   0 wz--n-  <50.00g  <50.00g
+```
+
+
+to create a logical volume with all the bells and whistles, use lvcreate and specify the name of the logical volume as well as the amount of space available on the volume, note that you'll want to leave space for snapshots ect on the data volume, whereas backup is a backup volume and can have all space available.
+
+```
+lvcreate -n data -L 40G data
+lvcreate -n backup  -l 100%FREE backup
+```
+
+List your logical volumes using `lvs`.  Example:
+
+```
+root@linux2:/home/nicolebade# lvs
+  LV     VG     Attr       LSize    Pool Origin Data%  Meta%  Move Log Cpy%Sync Convert
+  backup backup -wi-a----- <200.00g                                                    
+  data   data   -wi-a-----   40.00g  
+```
+
