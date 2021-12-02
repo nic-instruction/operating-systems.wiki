@@ -183,7 +183,18 @@ To restore a machine to a previous state, use rdiff backup and specify the time.
 `rdiff-backup -r 10D /backup/rdiff-backup/etc /tmp/etc`
 
 
+# Rsynch
+For copying over directories, files, or other forms of spot copying, rsynch is a great tool!  In the example below we use rsynch to copy the contents of the directory `public_html` to `public_html_backup`.  
 
+`rsync -a /var/www/domain.com/public_html/ /var/www/domain.com/public_html_backup/`
+
+Note that rsync is often a better option than cp for big jobs, and can be used to copy to and from remote filesystems with commands like the one below:
+
+`rsync -a -P remote_user@remote_host_or_ip:/opt/media/ /opt/media/`
+
+This command would copy the contents of /opt/media on a remote host to a local copy of /opt/media.
+
+More commands can be found here: https://linuxize.com/post/how-to-use-rsync-for-local-and-remote-data-transfer-and-synchronization/
 
 
 additional info: https://www.tecmint.com/manage-and-create-lvm-parition-using-vgcreate-lvcreate-and-lvextend/
