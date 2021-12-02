@@ -165,7 +165,7 @@ For this we will be working in the backup directory.  `cd /backup` then `mkdir r
 To back up the entire filesystem but not run into issues because you have accidentally backed up dev and proc folders.  Also make sure to exclude the folder you are backing up to:
 
 ```
-rdiff-backup --exclude /dev --exclude /proc --exclude /sys --exclude /tmp --exclude /run --exclude /mnt --exclude /media --exclude --exclude /lost+found --exclude /backup / /backup/rdiff-backup/localhost
+rdiff-backup --exclude /dev --exclude /proc --exclude /sys --exclude /tmp --exclude /run --exclude /mnt --exclude /media --exclude  /lost+found --exclude /backup / /backup/rdiff-backup/localhost
 ```
 
 ## List backup file versions
