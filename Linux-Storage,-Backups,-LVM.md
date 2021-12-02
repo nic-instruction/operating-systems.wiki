@@ -143,6 +143,49 @@ UUID=1b4e7a86-5645-4dad-a9cc-7fd61c0ca8b2 /backup  ext4  defaults  0 0" >> /etc/
 Assuming everything looks good, execute a `mount -a`, this command should complete without error, and when you run mount, you will see your filesystems mounted on the mountpoints.
 
 
+# How to Create an LVM Snapshot
+You can create snapshots in your volume group using your extra space, for example:
+
+`lvcreate -s -L 100MB -n snap /dev/data/data`
+
+You can then use the same technique as above to mount the snapshot if you need to copy data from it.  You can schedule regular snapshots, but note, you will want to age them off your system, as LVM will write to them each time the volume you copied is changed.
+
+# How to restore the current volume to the state of an LVM snapshot
+
+To roll back the volume to a previous version: `lvconvert --merge /dev/data/snap` note that if the volume is in use, this will happen on reboot, or after it is done being used.
+
+# How to delete an LVM snapsot
+
+To remove the snapshot: `lvremove /dev/data/snap`.
+
+
+# How to use rdiff-backup
+For this we will be working in the backup directory.  `cd /backup` then `mkdir rdiff-backup`.
+
+To back up the entire filesystem but not run into issues because you have accidentally backed up dev and proc folders.  Also make sure to exclude the folder you are backing up to:
+
+```
+rdiff-backup --exclude /dev --exclude /proc --exclude /sys --exclude /tmp --exclude /run --exclude /mnt --exclude /media --exclude --exclude /lost+found --exclude /backup / /backup/rdiff-backup/localhost
+```
+
+## List backup file versions
+You can cron this and run it regularly.  To see the different versions of a file (assuming you have this several times and the file has changed, use `rdiff-backup -l out-dir/file`, for example:
+
+`rdiff-backup -l /backup/rdiff-backup/testfile`
+
+## List files in a subdir modified in the past 5 days
+
+`rdiff-backup --list-changed-since 5D /backup/rdiff-backup/etc`
+
+## Restore a backup
+To restore a machine to a previous state, use rdiff backup and specify the time.  Note: you can also just restore a subdirectory as with the example below.  In this case, it will restore the contents of /etc/ from 10 days ago to a file called etc in /tmp
+
+`rdiff-backup -r 10D /backup/rdiff-backup/etc /tmp/etc`
+
+
+
+
+
 additional info: https://www.tecmint.com/manage-and-create-lvm-parition-using-vgcreate-lvcreate-and-lvextend/
 
 To create snapshots: https://www.thomas-krenn.com/en/wiki/LVM_Snapshots_Information
